@@ -189,14 +189,6 @@ Each entry gives the provision, official source, dates, status and the date it w
 - Vendor names are examples, with no affiliation or endorsement.
 - Do not enter real personal data, confidential employer material or confidential supervisory information.
 
-## What's next
-
-- Sanctions alert review (planned)
-- AI decision testing (planned)
-
-## About the author
-
-Eric Mao is a compliance leader with 15+ years across money transfer, banking and fintech payments, including BSA/AML, sanctions, compliance testing and monitoring, and AI governance. He has been a Certified Anti-Money Laundering Specialist (CAMS) since 2011 and is bilingual in Mandarin. Connect on [LinkedIn](https://www.linkedin.com/in/ericrmao/).
 
 ## Privacy
 
