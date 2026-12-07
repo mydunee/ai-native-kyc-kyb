@@ -1,0 +1,13 @@
+{
+  "name": "ai-native-kyc-kyb",
+  "owner": {
+    "name": "Eric Mao"
+  },
+  "description": "An AI-native KYC and KYB program design plugin for small fintech startups.",
+  "plugins": [
+    {
+      "name": "ai-native-kyc-kyb",
+      "source": "./"
+    }
+  ]
+}

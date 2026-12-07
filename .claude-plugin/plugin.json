@@ -1,0 +1,10 @@
+{
+  "name": "ai-native-kyc-kyb",
+  "version": "1.2.1",
+  "license": "MIT",
+  "description": "Your AI-native KYC and KYB program, from first rules to final decisions. A compliance function that scales with the business, not with headcount: guided in plain words for small fintech startups with US or international customer bases, AI-driven at every step from verification and business ownership to monitoring, while people own the key calls.",
+  "author": {
+    "name": "Eric Mao",
+    "url": "https://www.linkedin.com/in/ericrmao/"
+  }
+}

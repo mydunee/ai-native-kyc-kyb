@@ -1,0 +1,152 @@
+{
+ "version": "1.0.0",
+ "note": "Internal codes. Map each vendor's codes to these; changing this file is a rule change that needs approval and retesting.",
+ "max_attempts": 2,
+ "eligible": {
+  "NAME_MISMATCH": {
+   "checks": [
+    "individual_database",
+    "document"
+   ],
+   "request": [
+    "government_id",
+    "name_change_evidence_if_changed"
+   ]
+  },
+  "DOB_MISMATCH": {
+   "checks": [
+    "individual_database",
+    "document"
+   ],
+   "request": [
+    "government_id"
+   ]
+  },
+  "ID_NUMBER_NOT_FOUND": {
+   "checks": [
+    "individual_database"
+   ],
+   "request": [
+    "official_proof_of_id_number"
+   ]
+  },
+  "PERSON_NO_RECORD": {
+   "checks": [
+    "individual_database"
+   ],
+   "request": [
+    "second_government_id",
+    "proof_of_address"
+   ]
+  },
+  "ADDRESS_UNVERIFIED": {
+   "checks": [
+    "individual_database"
+   ],
+   "request": [
+    "proof_of_address"
+   ]
+  },
+  "DOC_UNREADABLE": {
+   "checks": [
+    "document"
+   ],
+   "request": [
+    "new_id_photo"
+   ]
+  },
+  "DOC_EXPIRED": {
+   "checks": [
+    "document"
+   ],
+   "request": [
+    "unexpired_government_id"
+   ]
+  },
+  "DOC_UNSUPPORTED": {
+   "checks": [
+    "document"
+   ],
+   "request": [
+    "accepted_government_id"
+   ]
+  },
+  "SELFIE_LOW_QUALITY": {
+   "checks": [
+    "selfie"
+   ],
+   "request": [
+    "new_selfie_with_liveness"
+   ]
+  },
+  "BUSINESS_NOT_FOUND": {
+   "checks": [
+    "business_registry"
+   ],
+   "request": [
+    "registration_certificate",
+    "registry_extract"
+   ]
+  },
+  "BUSINESS_NAME_MISMATCH": {
+   "checks": [
+    "business_registry"
+   ],
+   "request": [
+    "registration_certificate",
+    "name_change_filing_if_changed"
+   ]
+  },
+  "BUSINESS_ADDRESS_UNVERIFIED": {
+   "checks": [
+    "business_registry"
+   ],
+   "request": [
+    "proof_of_business_address"
+   ]
+  },
+  "BUSINESS_STATUS_UNCONFIRMED": {
+   "checks": [
+    "business_registry"
+   ],
+   "request": [
+    "current_good_standing_evidence"
+   ]
+  },
+  "OWNERSHIP_INCOMPLETE": {
+   "checks": [
+    "owner_identity"
+   ],
+   "request": [
+    "ownership_chart",
+    "shareholder_register"
+   ]
+  },
+  "OWNER_ID_UNVERIFIED": {
+   "checks": [
+    "owner_identity"
+   ],
+   "request": [
+    "owner_government_id"
+   ]
+  },
+  "REPRESENTATIVE_AUTHORITY_UNPROVEN": {
+   "checks": [
+    "owner_identity"
+   ],
+   "request": [
+    "authority_resolution_or_power_of_attorney",
+    "representative_government_id"
+   ]
+  }
+ },
+ "restricted": [
+  "SUSPECTED_TAMPERING",
+  "SYNTHETIC_IDENTITY_SIGNAL",
+  "LIVENESS_SPOOF",
+  "FACE_MISMATCH",
+  "DUPLICATE_IDENTITY",
+  "INTERNAL_FRAUD_FLAG",
+  "WATCHLIST_MATCH"
+ ]
+}

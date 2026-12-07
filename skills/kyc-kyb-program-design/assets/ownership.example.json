@@ -1,0 +1,43 @@
+{
+  "description": "Made-up structure for a business applicant. All names are invented.",
+  "applicant": "APP",
+  "policy": {
+    "version": "EXAMPLE-OWN-1.0 (illustrative; set the threshold and rule from the obligation register for each country)",
+    "ownership_threshold": 0.25,
+    "threshold_rule": "at_least",
+    "aggregate_paths": true,
+    "control_prong": "always",
+    "control_roles": ["senior_managing_official"],
+    "verify_roles": ["legal_representative", "settlor", "trustee", "protector", "beneficiary"],
+    "listed_company_exemption": false,
+    "max_depth": 10
+  },
+  "entities": [
+    {"id": "APP", "type": "company", "name": "Applicant Exports S.A.", "jurisdiction": "country A"},
+    {"id": "B", "type": "company", "name": "Holding B Ltd.", "jurisdiction": "country B"},
+    {"id": "C", "type": "company", "name": "Holding C S.A.", "jurisdiction": "country A"},
+    {"id": "T", "type": "trust", "name": "Family Trust T", "jurisdiction": "country C"},
+    {"id": "W", "type": "person", "name": "Person W"},
+    {"id": "X", "type": "person", "name": "Person X"},
+    {"id": "Y", "type": "person", "name": "Person Y"},
+    {"id": "R", "type": "person", "name": "Person R"},
+    {"id": "S", "type": "person", "name": "Person S"},
+    {"id": "V", "type": "person", "name": "Person V"}
+  ],
+  "ownership": [
+    {"owner": "B", "owned": "APP", "share": 0.60, "evidence": "registry extract, 2026-11-02"},
+    {"owner": "B", "owned": "APP", "share": 0.55, "evidence": "application form, 2026-11-20"},
+    {"owner": "C", "owned": "APP", "share": 0.40, "evidence": "registry extract, 2026-11-02"},
+    {"owner": "W", "owned": "B", "share": 0.60, "evidence": "shareholder register, 2026-10-15"},
+    {"owner": "X", "owned": "B", "share": 0.40, "evidence": "shareholder register, 2026-10-15"},
+    {"owner": "Y", "owned": "C", "share": 0.70, "evidence": "registry extract, 2026-11-02"},
+    {"owner": "X", "owned": "C", "share": 0.05, "evidence": "registry extract, 2026-11-02"},
+    {"owner": "T", "owned": "C", "share": 0.25, "evidence": "registry extract, 2026-11-02"}
+  ],
+  "control": [
+    {"person": "V", "entity": "APP", "role": "legal_representative", "evidence": "power of attorney, 2026-09-01"},
+    {"person": "W", "entity": "APP", "role": "senior_managing_official", "evidence": "registry extract, 2026-11-02"},
+    {"person": "S", "entity": "T", "role": "settlor", "evidence": "trust deed, 2019-05-10"},
+    {"person": "R", "entity": "T", "role": "trustee", "evidence": "trust deed, 2019-05-10"}
+  ]
+}

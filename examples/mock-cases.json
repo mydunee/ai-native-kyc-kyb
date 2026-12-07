@@ -1,0 +1,468 @@
+[
+ {
+  "case_id": "C-01",
+  "note": "clean individual",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "proceed"
+ },
+ {
+  "case_id": "C-02",
+  "note": "all pass but high risk",
+  "customer_type": "individual",
+  "risk_tier": "high",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-03",
+  "note": "address not verified",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "step_up"
+ },
+ {
+  "case_id": "C-04",
+  "note": "attempts used up",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 2,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-05",
+  "note": "no record found",
+  "customer_type": "individual",
+  "risk_tier": "medium",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "no_record",
+    "reason_codes": [
+     "PERSON_NO_RECORD"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "step_up"
+ },
+ {
+  "case_id": "C-06",
+  "note": "vendor error",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "error"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "hold_retry"
+ },
+ {
+  "case_id": "C-07",
+  "note": "selfie check missing",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "hold_retry"
+ },
+ {
+  "case_id": "C-08",
+  "note": "possible sanctions match with another vendor error",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "error"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "review"
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-09",
+  "note": "vendor status nobody mapped",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "approved_maybe"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "hold_retry"
+ },
+ {
+  "case_id": "C-10",
+  "note": "document needs review",
+  "customer_type": "individual",
+  "risk_tier": "medium",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "review"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-11",
+  "note": "clean business",
+  "customer_type": "business",
+  "risk_tier": "medium",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "business_registry",
+    "status": "pass"
+   },
+   {
+    "check_type": "owner_identity",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "proceed"
+ },
+ {
+  "case_id": "C-12",
+  "note": "ownership incomplete",
+  "customer_type": "business",
+  "risk_tier": "medium",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "business_registry",
+    "status": "pass"
+   },
+   {
+    "check_type": "owner_identity",
+    "status": "fail",
+    "reason_codes": [
+     "OWNERSHIP_INCOMPLETE"
+    ]
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "step_up"
+ },
+ {
+  "case_id": "C-13",
+  "note": "watchlist hit",
+  "customer_type": "business",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "business_registry",
+    "status": "pass"
+   },
+   {
+    "check_type": "owner_identity",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "fail",
+    "reason_codes": [
+     "WATCHLIST_MATCH"
+    ]
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-14",
+  "note": "ownership check missing",
+  "customer_type": "business",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "business_registry",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "hold_retry"
+ },
+ {
+  "case_id": "C-15",
+  "note": "spoofed liveness",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "fail",
+    "reason_codes": [
+     "LIVENESS_SPOOF"
+    ]
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-16",
+  "note": "unmapped reason code",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "fail",
+    "reason_codes": [
+     "VENDOR_CODE_X9"
+    ]
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-17",
+  "note": "fail with no reason code",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "fail"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review"
+ },
+ {
+  "case_id": "C-18",
+  "note": "malformed reason codes (string, not list)",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "fail",
+    "reason_codes": "DOC_EXPIRED"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review"
+ }
+]

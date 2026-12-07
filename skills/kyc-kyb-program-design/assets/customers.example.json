@@ -1,0 +1,157 @@
+[
+ {
+  "id": "IND-01",
+  "note": "freelancer, ordinary profile",
+  "attributes": {
+   "customer_type": "individual",
+   "country_risk": "standard",
+   "counterparty_country_risk": "standard",
+   "product": "cross_border_receipts",
+   "expected_monthly_volume": "low",
+   "channel": "direct_digital",
+   "ownership_complexity": "not_applicable",
+   "industry": "standard",
+   "behavior": "no_history"
+  },
+  "expected": "low"
+ },
+ {
+  "id": "IND-02",
+  "note": "volume not yet known",
+  "attributes": {
+   "customer_type": "individual",
+   "country_risk": "standard",
+   "counterparty_country_risk": "elevated",
+   "product": "cross_border_receipts",
+   "channel": "direct_digital",
+   "ownership_complexity": "not_applicable",
+   "industry": "standard",
+   "behavior": "no_history"
+  },
+  "expected": "medium"
+ },
+ {
+  "id": "BUS-01",
+  "note": "layered ownership not fully traced (see ownership example)",
+  "attributes": {
+   "customer_type": "company",
+   "country_risk": "standard",
+   "counterparty_country_risk": "standard",
+   "product": "cross_border_receipts",
+   "expected_monthly_volume": "medium",
+   "channel": "direct_digital",
+   "ownership_complexity": "layered",
+   "industry": "standard",
+   "behavior": "no_history",
+   "unresolved_ownership": true
+  },
+  "expected": "high"
+ },
+ {
+  "id": "BUS-02",
+  "note": "director is a politically exposed person",
+  "attributes": {
+   "customer_type": "company",
+   "country_risk": "standard",
+   "counterparty_country_risk": "standard",
+   "product": "local_payouts",
+   "expected_monthly_volume": "low",
+   "channel": "direct_digital",
+   "ownership_complexity": "simple",
+   "industry": "standard",
+   "behavior": "no_history",
+   "pep": true
+  },
+  "expected": "high"
+ },
+ {
+  "id": "BUS-03",
+  "note": "re-assessed after enhanced due diligence closed; downgrade waits for approval",
+  "current_tier": "high",
+  "trigger": "periodic review",
+  "attributes": {
+   "customer_type": "company",
+   "country_risk": "standard",
+   "counterparty_country_risk": "elevated",
+   "product": "cross_border_receipts",
+   "expected_monthly_volume": "medium",
+   "channel": "introducer",
+   "ownership_complexity": "simple",
+   "industry": "elevated",
+   "behavior": "as_expected"
+  },
+  "expected": "high"
+ },
+ {
+  "id": "BUS-04",
+  "note": "event: volume tripled and a high-risk corridor; tier rises at once and the behavior alert goes to monitoring",
+  "current_tier": "low",
+  "trigger": "behavior event: volume tripled, new counterparty country",
+  "attributes": {
+   "customer_type": "company",
+   "country_risk": "standard",
+   "counterparty_country_risk": "high",
+   "product": "cross_border_payouts",
+   "expected_monthly_volume": "high",
+   "channel": "direct_digital",
+   "ownership_complexity": "simple",
+   "industry": "standard",
+   "behavior": "material_deviation"
+  },
+  "expected": "medium"
+ },
+ {
+  "id": "BUS-05",
+  "note": "activity on the company's prohibited list",
+  "attributes": {
+   "customer_type": "company",
+   "country_risk": "standard",
+   "industry": "prohibited"
+  },
+  "expected": "prohibited"
+ },
+ {
+  "id": "IND-03",
+  "note": "override attempted below the PEP floor is rejected",
+  "attributes": {
+   "customer_type": "individual",
+   "country_risk": "standard",
+   "counterparty_country_risk": "standard",
+   "product": "local_payouts",
+   "expected_monthly_volume": "low",
+   "channel": "direct_digital",
+   "ownership_complexity": "not_applicable",
+   "industry": "standard",
+   "behavior": "no_history",
+   "pep": true
+  },
+  "override": {
+   "tier": "low",
+   "approved_by": "Head of Compliance (example)",
+   "reason": "domestic PEP, low exposure"
+  },
+  "expected": "high"
+ },
+ {
+  "id": "BUS-06",
+  "note": "approved override raises the tier with an expiry",
+  "attributes": {
+   "customer_type": "company",
+   "country_risk": "standard",
+   "counterparty_country_risk": "standard",
+   "product": "local_payouts",
+   "expected_monthly_volume": "low",
+   "channel": "direct_digital",
+   "ownership_complexity": "simple",
+   "industry": "standard",
+   "behavior": "no_history"
+  },
+  "override": {
+   "tier": "medium",
+   "approved_by": "Head of Compliance (example)",
+   "reason": "negative news under review",
+   "expires": "2027-03-31"
+  },
+  "expected": "medium"
+ }
+]

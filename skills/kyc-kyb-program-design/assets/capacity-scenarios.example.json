@@ -1,0 +1,39 @@
+{
+  "label": "Demo Trade Co. (fictional): illustrative assumptions supplied for the case study",
+  "productive_hours": 6,
+  "shifts_per_week": 5,
+  "available_people": 3,
+  "coverage_days_per_week": 7,
+  "minimum_on_duty": 1,
+  "peak_multiplier": 1.5,
+  "volumes": {"individual_applications": 1700, "business_applications": 300, "alerts": 150},
+  "scenarios": {
+    "traditional": {
+      "description": "Most failed checks and alerts get a full manual investigation",
+      "individual_manual_rate": 0.08, "individual_minutes": 10,
+      "business_manual_rate": 0.35, "business_minutes": 25,
+      "alert_suppression_rate": 0.0, "alert_minutes": 12,
+      "escalation_rate": 0.10, "escalation_minutes": 15,
+      "qa_sample_rate": 0.02, "qa_minutes": 6,
+      "governance_hours_per_week": 0
+    },
+    "ai_assisted": {
+      "description": "Same routing; AI prepares each case so reviews are shorter",
+      "individual_manual_rate": 0.08, "individual_minutes": 6,
+      "business_manual_rate": 0.35, "business_minutes": 15,
+      "alert_suppression_rate": 0.30, "alert_minutes": 8,
+      "escalation_rate": 0.10, "escalation_minutes": 15,
+      "qa_sample_rate": 0.02, "qa_minutes": 6,
+      "governance_hours_per_week": 5
+    },
+    "ai_native": {
+      "description": "Rules route only defined exceptions to people; AI follows up and rechecks fixable failures",
+      "individual_manual_rate": 0.03, "individual_minutes": 6,
+      "business_manual_rate": 0.15, "business_minutes": 15,
+      "alert_suppression_rate": 0.50, "alert_minutes": 8,
+      "escalation_rate": 0.15, "escalation_minutes": 15,
+      "qa_sample_rate": 0.03, "qa_minutes": 6,
+      "governance_hours_per_week": 10
+    }
+  }
+}

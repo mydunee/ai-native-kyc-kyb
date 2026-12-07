@@ -1,0 +1,188 @@
+{
+  "version": "EXAMPLE-RP-1.0 (illustrative weights and cut-offs; the company sets and approves its own)",
+  "approved_by": "UNKNOWN - named compliance owner must approve before use",
+  "notes": [
+    "Scores run from 1 (lower) to 3 (higher). Country and industry categories come from the company's own sourced lists, not from this file.",
+    "Prohibited checks run before scoring. A prohibited result is never a tier and never an automatic decline.",
+    "Any single factor at the top score, including an unknown value, sets at least medium, so an average cannot hide it.",
+    "Floors are mandatory minimum tiers. An approved override may move a tier up or down, never below a floor.",
+    "Check country rules for reassessment frequency; for example, Mexico's general rules for vulnerable activities require risk grades to be reassessed at least every six months."
+  ],
+  "prohibited": [
+    {
+      "id": "PR1",
+      "field": "country_risk",
+      "in": [
+        "prohibited"
+      ],
+      "reason": "country on the company's prohibited list"
+    },
+    {
+      "id": "PR2",
+      "field": "industry",
+      "in": [
+        "prohibited"
+      ],
+      "reason": "activity the company does not serve"
+    },
+    {
+      "id": "PR3",
+      "field": "sanctions_status",
+      "equals": "confirmed_match",
+      "reason": "confirmed sanctions match recorded by a named reviewer; follow the sanctions procedure"
+    }
+  ],
+  "factors": {
+    "customer_type": {
+      "weight": 1,
+      "scores": {
+        "individual": 1,
+        "sole_trader": 2,
+        "company": 2,
+        "partnership": 2,
+        "trust_or_foundation": 3
+      }
+    },
+    "country_risk": {
+      "weight": 3,
+      "scores": {
+        "standard": 1,
+        "elevated": 2,
+        "high": 3
+      }
+    },
+    "counterparty_country_risk": {
+      "weight": 2,
+      "scores": {
+        "standard": 1,
+        "elevated": 2,
+        "high": 3
+      }
+    },
+    "product": {
+      "weight": 2,
+      "scores": {
+        "local_payouts": 1,
+        "cross_border_receipts": 2,
+        "cross_border_payouts": 2,
+        "cash_out": 3
+      }
+    },
+    "expected_monthly_volume": {
+      "weight": 1,
+      "scores": {
+        "low": 1,
+        "medium": 2,
+        "high": 3
+      }
+    },
+    "channel": {
+      "weight": 1,
+      "scores": {
+        "direct_digital": 1,
+        "introducer": 2,
+        "referral_reward": 2
+      }
+    },
+    "ownership_complexity": {
+      "weight": 2,
+      "scores": {
+        "not_applicable": 1,
+        "simple": 1,
+        "layered": 2,
+        "opaque": 3
+      }
+    },
+    "industry": {
+      "weight": 2,
+      "scores": {
+        "standard": 1,
+        "elevated": 2,
+        "high": 3
+      }
+    },
+    "behavior": {
+      "weight": 2,
+      "scores": {
+        "no_history": 1,
+        "as_expected": 1,
+        "deviation": 2,
+        "material_deviation": 3
+      }
+    }
+  },
+  "unknown_score": 3,
+  "tiers": [
+    {
+      "tier": "low",
+      "max_score": 1.4
+    },
+    {
+      "tier": "medium",
+      "max_score": 2.0
+    },
+    {
+      "tier": "high",
+      "max_score": 3
+    }
+  ],
+  "factor_escalation": {
+    "score": 3,
+    "min_tier": "medium",
+    "reason": "any single factor at the top score, including an unknown value, means at least medium"
+  },
+  "floors": [
+    {
+      "id": "FL1",
+      "field": "pep",
+      "equals": true,
+      "min_tier": "high",
+      "reason": "politically exposed person as customer, owner or controller"
+    },
+    {
+      "id": "FL2",
+      "field": "unresolved_ownership",
+      "equals": true,
+      "min_tier": "high",
+      "reason": "ownership not fully traced to people"
+    },
+    {
+      "id": "FL3",
+      "field": "adverse_media",
+      "equals": "material",
+      "min_tier": "high",
+      "reason": "material adverse media confirmed by a reviewer"
+    },
+    {
+      "id": "FL4",
+      "field": "open_fraud_review",
+      "equals": true,
+      "min_tier": "medium",
+      "reason": "fraud review open"
+    }
+  ],
+  "tier_controls": {
+    "low": {
+      "due_diligence": "standard",
+      "limits": "standard limits set by the company",
+      "risk_reassessment": "on events, and at least as often as local rules require",
+      "full_refresh_months": 36,
+      "monitoring": "standard rules"
+    },
+    "medium": {
+      "due_diligence": "standard plus purpose and expected activity confirmed",
+      "limits": "standard limits; source of funds above the company's set amount",
+      "risk_reassessment": "on events, and at least as often as local rules require",
+      "full_refresh_months": 24,
+      "monitoring": "standard rules plus volume and corridor checks"
+    },
+    "high": {
+      "due_diligence": "enhanced: source of funds and wealth, senior approval to onboard or keep",
+      "limits": "reduced until enhanced due diligence is complete",
+      "risk_reassessment": "on events, and at least as often as local rules require",
+      "full_refresh_months": 12,
+      "monitoring": "enhanced rules and a named owner"
+    }
+  },
+  "downgrade_requires_approval": true
+}

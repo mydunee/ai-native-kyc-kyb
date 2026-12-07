@@ -1,0 +1,555 @@
+[
+ {
+  "case_id": "M-01",
+  "note": "address fixed on first request",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "proceed",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "pass"
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-02",
+  "note": "two items uploaded separately",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "fail",
+    "reason_codes": [
+     "DOC_EXPIRED"
+    ]
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "proceed",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "unexpired_government_id"
+    ],
+    "recheck": []
+   },
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "pass"
+     },
+     {
+      "check_type": "document",
+      "status": "pass"
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-03",
+  "note": "spoof signal, nothing requested",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "fail",
+    "reason_codes": [
+     "LIVENESS_SPOOF"
+    ]
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review",
+  "events": []
+ },
+ {
+  "case_id": "M-04",
+  "note": "customer never responds",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review",
+  "events": [
+   {
+    "type": "expired"
+   }
+  ]
+ },
+ {
+  "case_id": "M-05",
+  "note": "still failing after two rounds",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "fail",
+      "reason_codes": [
+       "ADDRESS_UNVERIFIED"
+      ]
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   },
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "fail",
+      "reason_codes": [
+       "ADDRESS_UNVERIFIED"
+      ]
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-06",
+  "note": "new watchlist match at recheck",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "pass"
+     },
+     {
+      "check_type": "watchlist",
+      "status": "review"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-07",
+  "note": "ownership fixed but high risk",
+  "customer_type": "business",
+  "risk_tier": "high",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "business_registry",
+    "status": "pass"
+   },
+   {
+    "check_type": "owner_identity",
+    "status": "fail",
+    "reason_codes": [
+     "OWNERSHIP_INCOMPLETE"
+    ]
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "human_review",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "ownership_chart",
+     "shareholder_register"
+    ],
+    "recheck": [
+     {
+      "check_type": "owner_identity",
+      "status": "pass"
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-08",
+  "note": "vendor error at recheck then retry",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "proceed",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "error"
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   },
+   {
+    "type": "retry",
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "pass"
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-09",
+  "note": "upload fails intake",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "awaiting_documents",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [],
+    "failed_intake": [
+     "proof_of_address"
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-10",
+  "note": "recheck returns no watchlist result",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "fail",
+    "reason_codes": [
+     "ADDRESS_UNVERIFIED"
+    ]
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "selfie",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "hold_retry",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "proof_of_address"
+    ],
+    "recheck": [
+     {
+      "check_type": "individual_database",
+      "status": "pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-11",
+  "note": "business registration documents",
+  "customer_type": "business",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "business_registry",
+    "status": "no_record",
+    "reason_codes": [
+     "BUSINESS_NOT_FOUND"
+    ]
+   },
+   {
+    "check_type": "owner_identity",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "expected": "proceed",
+  "events": [
+   {
+    "type": "documents_received",
+    "documents": [
+     "registration_certificate",
+     "registry_extract"
+    ],
+    "recheck": [
+     {
+      "check_type": "business_registry",
+      "status": "pass"
+     },
+     {
+      "check_type": "watchlist",
+      "status": "pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case_id": "M-12",
+  "note": "check missing at first pass, then retry",
+  "customer_type": "individual",
+  "risk_tier": "low",
+  "step_up_attempts": 0,
+  "results": [
+   {
+    "check_type": "individual_database",
+    "status": "pass"
+   },
+   {
+    "check_type": "document",
+    "status": "pass"
+   },
+   {
+    "check_type": "watchlist",
+    "status": "pass"
+   }
+  ],
+  "events": [
+   {
+    "type": "retry",
+    "recheck": [
+     {
+      "check_type": "selfie",
+      "status": "pass"
+     }
+    ]
+   }
+  ],
+  "expected": "proceed"
+ }
+]
