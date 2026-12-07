@@ -39,3 +39,24 @@ def test_us_notes_and_tool_rules_present():
         assert f"**{entry} " in notes, entry
     skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert "Use tools lightly" in skill and "When research fails" in skill
+
+
+def test_plugin_folder_holds_only_directory_safe_files():
+    """The directory accepts only Markdown, text, JSON, YAML and PNG/JPEG images
+    from unverified publishers. Scripts and tests live outside the plugin folder."""
+    from conftest import PLUGIN
+    allowed = {".md", ".json", ".png", ".yaml", ".yml", ".txt", ""}
+    banned_names = {"claude.md", "agents.md", "requirements.txt", "package.json"}
+    for path in PLUGIN.rglob("*"):
+        if not path.is_file():
+            continue
+        assert path.suffix.lower() in allowed or path.name == "LICENSE", path
+        assert path.name.lower() not in banned_names, path
+        assert not path.read_bytes().startswith(b"#!"), path
+
+
+def test_skill_does_not_tell_claude_to_run_scripts():
+    from conftest import PLUGIN
+    for path in PLUGIN.rglob("*.md"):
+        text = path.read_text(encoding="utf-8")
+        assert "python scripts/" not in text and "scripts/" not in text, path

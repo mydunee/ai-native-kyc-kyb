@@ -1,6 +1,6 @@
 # AI-Native KYC/KYB
 
-Open-source skills for Claude created by [Eric Mao](https://www.linkedin.com/in/ericrmao/).
+Created by [Eric Mao](https://www.linkedin.com/in/ericrmao/), CAMS, a compliance leader with 15+ years across money transfer, banking and fintech payments.
 
 **Your AI-native KYC and KYB program, from first rules to final decisions.**
 
@@ -98,7 +98,7 @@ claude plugin install ai-native-kyc-kyb@ai-native-kyc-kyb
 ### Claude (web or desktop), manual upload
 
 1. Download this repository and unzip it.
-2. Compress the folder `skills/kyc-kyb-program-design` into a ZIP file.
+2. Compress the folder `plugin/skills/kyc-kyb-program-design` into a ZIP file.
 3. In Claude, open **Customize > Skills**, click **+**, choose **Create skill**, then **Upload a skill**.
 4. Upload the ZIP and make sure the skill is turned on.
 
@@ -110,7 +110,7 @@ From the repository folder:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r skills/kyc-kyb-program-design ~/.claude/skills/
+cp -r plugin/skills/kyc-kyb-program-design ~/.claude/skills/
 ```
 
 ## Use
@@ -141,15 +141,15 @@ In Claude Code you can also call it directly with `/kyc-kyb-program-design`.
 
 ## Try the simulators
 
-Small scripts apply the design to made-up data. They call no vendor, contact no customer and need only Python 3.10 or later.
+The `simulators/` folder holds small scripts that apply the rules to made-up data. They are developer tools kept outside the plugin: the plugin itself contains only Markdown and JSON, and the skill works from the written rules. The scripts call no vendor, contact no customer and need only Python 3.10 or later.
 
 ```bash
-S=skills/kyc-kyb-program-design
-python $S/scripts/ownership_graph.py $S/assets/ownership.example.json
-python $S/scripts/risk_tier.py $S/assets/risk-policy.example.json $S/assets/customers.example.json
-python $S/scripts/review_capacity.py --scenarios $S/assets/capacity-scenarios.example.json
-python $S/scripts/vendor_decision.py examples/mock-cases.json
-python $S/scripts/remediation.py examples/remediation-cases.json
+S=plugin/skills/kyc-kyb-program-design
+python simulators/ownership_graph.py $S/assets/ownership.example.json
+python simulators/risk_tier.py $S/assets/risk-policy.example.json $S/assets/customers.example.json
+python simulators/review_capacity.py --scenarios $S/assets/capacity-scenarios.example.json
+python simulators/vendor_decision.py examples/mock-cases.json
+python simulators/remediation.py examples/remediation-cases.json
 ```
 
 The weights, thresholds and rates in the example files are illustrative. Replace them with your own approved figures.
@@ -182,7 +182,7 @@ Each entry gives the provision, official source, dates, status and the date it w
 
 ## Limits
 
-- A design tool with simulators, not a live KYC system. The scripts show the logic; they are not a production rules engine.
+- A design tool with simulators, not a live KYC system. The simulators show the logic; they are not a production rules engine.
 - Not legal advice. A qualified person must review and approve the output.
 - Country notes focus on payments. Lending law and credit underwriting are not covered. US notes cover federal rules and two states; check every state you serve.
 - Country notes were last verified 5 to 6 December 2026. Rules change; check the sources. The DOJ guidance entry relies on a law firm summary until the official text is read.
@@ -202,7 +202,7 @@ Eric Mao is a compliance leader with 15+ years across money transfer, banking an
 
 The plugin declares no connectors and no remote servers, and it has no hooks. It collects and stores nothing.
 
-What it runs: five small Python scripts in `skills/kyc-kyb-program-design/scripts/` (vendor decision rules, remediation states, ownership resolution, risk tiering, review capacity). They use only the Python standard library, read only the files you point them at, make no network calls and send no data anywhere. Claude runs them one at a time in its code environment.
+What it runs: nothing. The plugin folder contains only Markdown instructions, JSON example data and an icon, with no scripts, hooks or connectors. Claude follows the written rules and shows its working. The Python simulators and tests in this repository are outside the plugin and are not installed with it.
 
 What it may fetch: Claude may use web search, if you have it enabled, to check regulatory sources, and the skill says when it could not. Anything you give Claude is handled under your Claude plan's terms and privacy settings. Use invented or masked data when you try the examples.
 

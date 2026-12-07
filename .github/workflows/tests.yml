@@ -22,9 +22,9 @@ jobs:
       - run: python -m pytest -q
       - name: Run the simulators on the example data
         run: |
-          S=skills/kyc-kyb-program-design
-          python $S/scripts/vendor_decision.py examples/mock-cases.json
-          python $S/scripts/remediation.py examples/remediation-cases.json
-          python $S/scripts/risk_tier.py $S/assets/risk-policy.example.json $S/assets/customers.example.json
-          python $S/scripts/ownership_graph.py $S/assets/ownership.example.json --expect needs_human_review
-          python $S/scripts/review_capacity.py --scenarios $S/assets/capacity-scenarios.example.json
+          S=plugin/skills/kyc-kyb-program-design
+          python simulators/vendor_decision.py examples/mock-cases.json
+          python simulators/remediation.py examples/remediation-cases.json
+          python simulators/risk_tier.py $S/assets/risk-policy.example.json $S/assets/customers.example.json
+          python simulators/ownership_graph.py $S/assets/ownership.example.json --expect needs_human_review
+          python simulators/review_capacity.py --scenarios $S/assets/capacity-scenarios.example.json

@@ -118,4 +118,4 @@ A vendor pass is one input, not an approval. A vendor fail is not proof of fraud
 
 These are default risk choices. A company may add a written automatic-decline rule for specific reason codes if law and partner contracts allow it, with a route to human review.
 
-`scripts/vendor_decision.py` applies this table to normalized test cases. The follow-up and recheck loop is in `remediation-flow.md`.
+Apply the rows in order; the first row that matches decides. To test the table, walk made-up normalized cases through it and record which row each matches. The follow-up and recheck loop is in `remediation-flow.md`.

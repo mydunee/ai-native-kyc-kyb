@@ -41,7 +41,7 @@ Score each factor 1 (lower), 2 or 3 (higher). Use the company's own sourced list
 8. Compare with the current tier. Raising takes effect at once. Lowering keeps the current controls until a named person approves.
 9. Write the decision record: policy version, inputs, factor scores, tier and each step that changed it.
 
-Run `python scripts/risk_tier.py assets/risk-policy.example.json assets/customers.example.json` to see this on made-up profiles. The example weights, cut-offs and floors are illustrative. Replace them with the company's own and keep the expected results in the customer file, so any policy change is tested before release.
+`assets/risk-policy.example.json` and `assets/customers.example.json` show this on made-up profiles. The example weights, cut-offs and floors are illustrative. Replace them with the company's own and keep the expected results in the customer file, so any policy change is tested before release.
 
 ## Tiers and controls
 

@@ -17,7 +17,7 @@ Produce a program design that a founder can understand, a compliance lead or cou
 - **Unknown stays unknown.** Do not assume a license, a vendor, a partner obligation or a customer volume. Mark it `UNKNOWN` and say what depends on it.
 - **No invented numbers.** Weights, cut-offs, automation rates and handling times come from the company or are labeled as illustrative assumptions to replace.
 - The user may be a founder, product lead or engineer with little KYC experience. Use plain words, define each term the first time, say why each step matters, and mark what needs a qualified compliance person or counsel.
-- **Use tools lightly.** Read this skill's reference files with the file-reading tool, not shell commands such as `cat` or `grep`. Use the shell only to run the bundled scripts, one simple command at a time. Each command or search may need the user's approval or an automatic check, so fewer and simpler steps fail less often.
+- **Use tools lightly.** Read this skill's reference files with the file-reading tool, not shell commands such as `cat` or `grep`. This skill needs no scripts or shell commands: apply its rules directly and show each step of the working. Each search or fetch may need the user's approval or an automatic check, so fewer and simpler steps fail less often.
 - **When research fails, say so and carry on.** If a web search or page fetch fails or is unavailable, retry once at most. Then answer from `references/country-notes.md` with each entry's "last verified" date, say plainly near the top that current sources could not be checked, mark anything you could not confirm `unverified`, and list what to check. Never fill the gap from memory, and do not keep retrying.
 - For lending, cover identity and due diligence only. Credit underwriting and lending-law compliance are outside this skill. Research lending-specific obligations before relying on the country notes, which focus on payments.
 
@@ -79,12 +79,12 @@ Use the register format in `references/templates.md`. Status is one of: `in forc
 
 ## Step 4: Risk framework and tiers
 
-Read `references/risk-framework.md`. Design prohibited checks, scored factors with weights, cut-offs, single-factor escalation, mandatory floors, the override rule, the tier-to-controls table and the events that trigger re-tiering. Show three worked examples. Run `python scripts/risk_tier.py POLICY.json CUSTOMERS.json` on made-up profiles to check the policy behaves as written; start from `assets/risk-policy.example.json` and `assets/customers.example.json`, and replace the illustrative weights with the company's own.
+Read `references/risk-framework.md`. Design prohibited checks, scored factors with weights, cut-offs, single-factor escalation, mandatory floors, the override rule, the tier-to-controls table and the events that trigger re-tiering. Show three worked examples on made-up profiles. Apply the steps in the reference one at a time and write down each factor score, the weighted average, each escalation, floor and override, so the policy can be checked by reading it. Start from `assets/risk-policy.example.json` and `assets/customers.example.json`, and replace the illustrative weights with the company's own.
 
 ## Step 5: Due diligence tiers and business ownership
 
 - **Individuals:** for each tier list data collected, verification method, product limits, triggers to move up, and refresh cycle.
-- **Businesses (KYB):** registry check, legal existence, authority of the person acting, business purpose, expected activity, and the ownership and control method in `references/ownership-resolution.md`: trace every path to natural persons, add paths together where the policy says, apply the country's threshold and control rule from the register, stop at trusts, and escalate gaps. Run `python scripts/ownership_graph.py STRUCTURE.json` on made-up structures, starting from `assets/ownership.example.json`.
+- **Businesses (KYB):** registry check, legal existence, authority of the person acting, business purpose, expected activity, and the ownership and control method in `references/ownership-resolution.md`: trace every path to natural persons, add paths together where the policy says, apply the country's threshold and control rule from the register, stop at trusts, and escalate gaps. Work through made-up structures step by step, writing out each path and its share multiplication; `assets/ownership.example.json` is a sample structure to start from.
 - **Failure path:** what happens when due diligence cannot be completed, including funds already received.
 
 ## Step 6: Data requirements and third-party verification
@@ -99,7 +99,7 @@ Deliver:
 4. The integration design: normalized result format with its evidence trail, status mapping, errors, retries, security, logging and data transfers.
 5. The table that maps vendor results to actions. A pass is one input, not an approval. A fail leads to step-up or review. An error never counts as a pass.
 
-To check rules against made-up cases, run `python scripts/vendor_decision.py CASES.json`. If the company changes the table, change the script and cases with it.
+To check the rules, walk made-up cases through the table in order and show which row each case matches. If the company changes the table, re-walk the cases.
 
 ## Step 7: Architecture, decision rules and AI limits
 
@@ -121,7 +121,7 @@ Read `references/remediation-flow.md` and `references/reason-codes.json`. For in
 4. The upload event that triggers intake checks, document verification and a recheck of affected checks plus watchlist screening.
 5. Attempt limits, and what happens when they are used up or the customer does not respond.
 
-Confirm anti-tipping-off duties in each country before any automated message. Test the flow with `python scripts/remediation.py CASES.json`.
+Confirm anti-tipping-off duties in each country before any automated message. Test the flow by walking made-up case histories through it, listing the state after each attempt.
 
 ## Step 9: Ongoing monitoring and screening
 
@@ -143,17 +143,33 @@ Include remediation of existing customers whose files do not meet the new standa
 
 ## Step 11: Lean-team operating model
 
-"End to end with AI" still leaves human work. Size it before promising it. For a quick estimate:
+"End to end with AI" still leaves human work. Size it before promising it. For a quick estimate, use these daily figures (hours = minutes ÷ 60):
 
-```
-python scripts/review_capacity.py --applications 2000 --manual-rate 0.05 --minutes 8 --alerts 150 --alert-minutes 12
-```
+- Onboarding review hours = applications × manual-review rate × minutes per review ÷ 60.
+- Alert review hours = alerts × minutes per alert ÷ 60.
+- People needed = total hours × 7 ÷ (productive hours per person per shift × shifts per person per week).
 
-For the design, compare traditional, AI-assisted and AI-native operation with `python scripts/review_capacity.py --scenarios FILE.json`, starting from `assets/capacity-scenarios.example.json`. Every rate and handling time must come from the company; before launch show low, expected and high cases and label them projections. Show the inputs next to the results, the people needed against the team at normal and peak volume, and what would have to change if the team is short. If code cannot run, show the same arithmetic.
+Example: 2,000 applications a day with 5% reviewed by hand at 8 minutes is 100 reviews, or 800 minutes (13.3 hours). Add 150 alerts at 12 minutes, or 1,800 minutes (30 hours). The total is 43.3 review hours a day.
+
+For the design, compare traditional, AI-assisted and AI-native operation with the arithmetic below, starting from `assets/capacity-scenarios.example.json`.
+
+For each scenario, per day:
+
+- Individual reviews = individual applications × manual-review rate; business (KYB) reviews likewise with their own rate.
+- Hours: each review count × its minutes ÷ 60.
+- Alerts after suppression = alerts × (1 − suppression rate), then × minutes per alert ÷ 60.
+- Second-level approvals = (individual + business reviews) × escalation rate × escalation minutes ÷ 60.
+- Quality sampling = all applications × sample rate × minutes ÷ 60.
+- AI and rule governance = weekly governance hours ÷ 7.
+- Total hours per day = the sum. People needed = total × 7 ÷ (productive hours × shifts per week). At peak, multiply the total by the peak multiplier first.
+- Coverage minimum = round up (days covered per week × people on duty ÷ shifts per week). People needed is never below this, however low the volume.
+- Team capacity = people available × productive hours × shifts per week ÷ 7, in hours per calendar day.
+
+Every rate and handling time must come from the company; before launch show low, expected and high cases and label them projections. Show the inputs next to the results, the people needed against the team at normal and peak volume, and what would have to change if the team is short.
 
 ## Step 12: AI governance, testing and measures
 
-Read `references/ai-governance.md`. Deliver the AI inventory with each component's autonomy level, the change-control rule (including permission and autonomy changes), the test plan including adversarial cases (tampered documents, injected instructions, attempts to steer the AI into reserved decisions, seeded known-bad cases, conflicting vendors, stale registries, outages, results by country and language), release limits, the test report template, a reconstruction test, checks that reviewers can and do challenge the AI, and production measures with an owner and an action limit each. Pair every efficiency measure with an effectiveness test: fewer alerts or reviews may mean missed risk. Any sanctions match cleared without a person is an incident. State sample sizes; zero errors in a sample does not mean a zero error rate (use `--zero-error-sample N`).
+Read `references/ai-governance.md`. Deliver the AI inventory with each component's autonomy level, the change-control rule (including permission and autonomy changes), the test plan including adversarial cases (tampered documents, injected instructions, attempts to steer the AI into reserved decisions, seeded known-bad cases, conflicting vendors, stale registries, outages, results by country and language), release limits, the test report template, a reconstruction test, checks that reviewers can and do challenge the AI, and production measures with an owner and an action limit each. Pair every efficiency measure with an effectiveness test: fewer alerts or reviews may mean missed risk. Any sanctions match cleared without a person is an incident. State sample sizes; zero errors in a sample does not mean a zero error rate (see the bound in `references/ai-governance.md`).
 
 ## Step 13: Topics the user did not ask about
 

@@ -26,7 +26,7 @@ Use this for Step 5 when any customer is a business. The goal is to know who rea
 11. **Produce** the verify-and-screen list: beneficial owners by ownership, control persons, the person acting for the business, the relevant parties of any trust, and every entity in the structure for screening.
 12. **Escalate** anything flagged to a person, with the graph and evidence attached.
 
-Run `python scripts/ownership_graph.py assets/ownership.example.json` to see the method on a made-up structure, and `--json` for the full result. The script uses the higher share when two sources disagree, so the threshold test leans toward identifying the person until a reviewer resolves the conflict.
+`assets/ownership.example.json` is a made-up structure to practise the method on. When two sources disagree on a share, use the higher one, so the threshold test leans toward identifying the person until a reviewer resolves the conflict.
 
 ## Flags and what a person does
 

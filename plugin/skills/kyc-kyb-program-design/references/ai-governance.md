@@ -71,7 +71,7 @@ Set a limit for each measure before testing, with the reason. Examples:
 | Gap in error rates between countries, languages or document types | Company sets; investigate any gap above it |
 | Decision records complete | 100% |
 
-Zero errors in a sample does not prove a zero error rate. Use `python scripts/review_capacity.py --zero-error-sample N` to show the upper bound for a clean sample.
+Zero errors in a sample does not prove a zero error rate. For a clean sample of n cases, the 95% upper bound on the true error rate is 1 − 0.05^(1/n), about 3 divided by n. 100 clean cases still allow an error rate near 3%; 300 near 1%; 1,000 near 0.3%. State this bound next to any clean-sample result.
 
 ## Test report
 

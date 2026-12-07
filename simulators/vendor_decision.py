@@ -12,7 +12,7 @@ REQUIRED = {
 STATUSES = {"pass", "fail", "review", "no_record", "error"}
 TIERS = {"low", "medium", "high"}
 CODES = json.loads(
-    (Path(__file__).resolve().parent.parent / "references" / "reason-codes.json").read_text(encoding="utf-8")
+    (Path(__file__).resolve().parent.parent / "plugin" / "skills" / "kyc-kyb-program-design" / "references" / "reason-codes.json").read_text(encoding="utf-8")
 )
 
 

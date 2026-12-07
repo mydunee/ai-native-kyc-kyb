@@ -5,7 +5,7 @@ Produced by the bundled scripts on made-up data. Regenerate with the commands sh
 ## Ownership: Applicant Exports S.A.
 
 ```
-$ python skills/kyc-kyb-program-design/scripts/ownership_graph.py skills/kyc-kyb-program-design/assets/ownership.example.json
+$ python simulators/ownership_graph.py plugin/skills/kyc-kyb-program-design/assets/ownership.example.json
 Applicant: Applicant Exports S.A.
 Policy EXAMPLE-OWN-1.0 (illustrative; set the threshold and rule from the obligation register for each country): threshold 25.0% or more; paths added together; control prong always
 Status: NEEDS_HUMAN_REVIEW
@@ -37,7 +37,7 @@ Flags for a person to resolve:
 ## Risk tiers
 
 ```
-$ python skills/kyc-kyb-program-design/scripts/risk_tier.py skills/kyc-kyb-program-design/assets/risk-policy.example.json skills/kyc-kyb-program-design/assets/customers.example.json
+$ python simulators/risk_tier.py plugin/skills/kyc-kyb-program-design/assets/risk-policy.example.json plugin/skills/kyc-kyb-program-design/assets/customers.example.json
 Policy: EXAMPLE-RP-1.0 (illustrative weights and cut-offs; the company sets and approves its own)
 IND-01   score 1.12 -> base low, assessed low, controls low (new customer)
 IND-02   score 1.38 -> base low, assessed medium, controls medium (new customer)
@@ -62,7 +62,7 @@ Mismatches: 0 of 9
 ## Capacity: three operating scenarios
 
 ```
-$ python skills/kyc-kyb-program-design/scripts/review_capacity.py --scenarios skills/kyc-kyb-program-design/assets/capacity-scenarios.example.json
+$ python simulators/review_capacity.py --scenarios plugin/skills/kyc-kyb-program-design/assets/capacity-scenarios.example.json
 Demo Trade Co. (fictional): illustrative assumptions supplied for the case study
 Projection from the company's assumptions, not a measurement. Replace with production data when live.
 Team: 3 people = 12.9 review hours per calendar day. Coverage 7 days a week needs at least 2 people.
@@ -88,7 +88,7 @@ ai_native: short by 5.7 people. Options: lower manual rates with measured eviden
 ## Decision rules and follow-up
 
 ```
-$ python skills/kyc-kyb-program-design/scripts/vendor_decision.py examples/mock-cases.json
+$ python simulators/vendor_decision.py examples/mock-cases.json
 C-01   R10  proceed
 C-02   R9   human_review
 C-03   R8   step_up
@@ -109,7 +109,7 @@ C-17   R6   human_review
 C-18   R2   human_review
 Totals: hold_retry=4, human_review=9, proceed=2, step_up=3
 Mismatches: 0 of 18
-$ python skills/kyc-kyb-program-design/scripts/remediation.py examples/remediation-cases.json
+$ python simulators/remediation.py examples/remediation-cases.json
 M-01 address fixed on first request -> proceed
     R8: request proof_of_address
     all items received: recheck triggered

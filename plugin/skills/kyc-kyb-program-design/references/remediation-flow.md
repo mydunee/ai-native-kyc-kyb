@@ -65,4 +65,4 @@ Share of failed cases recovered without a person, completion rate and time per d
 
 ## Simulate
 
-`python scripts/remediation.py CASES.json` runs made-up case histories through this flow. It sends nothing and calls no vendor.
+Walk made-up case histories through this flow by hand: for each, list the attempt, the check result and the state after it. Nothing is sent and no vendor is called.

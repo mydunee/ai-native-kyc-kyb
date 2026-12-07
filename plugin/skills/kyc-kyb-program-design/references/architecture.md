@@ -22,7 +22,7 @@ A language model is never the policy. It can be wrong in ways that are hard to p
 5. Oversight         quality sampling, model and rule testing, override review, drift and outage alerts
 ```
 
-The skill designs this system. It does not run it, and the bundled scripts are small simulators of layer 3, not a production engine.
+The skill designs this system. It does not run it.
 
 ## Components to specify
 

@@ -3,8 +3,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "kyc-kyb-program-design"
-sys.path.insert(0, str(SKILL / "scripts"))
+PLUGIN = ROOT / "plugin"
+SKILL = PLUGIN / "skills" / "kyc-kyb-program-design"
+sys.path.insert(0, str(ROOT / "simulators"))
 
 
 def load(path):
