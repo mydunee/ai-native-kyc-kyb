@@ -91,7 +91,7 @@ Once listed, open the plugin directory in Claude, find **AI-Native KYC/KYB** and
 ### Claude Code, from this repository
 
 ```bash
-claude plugin marketplace add YOUR-GITHUB-USERNAME/ai-native-kyc-kyb
+claude plugin marketplace add mydunee/ai-native-kyc-kyb
 claude plugin install ai-native-kyc-kyb@ai-native-kyc-kyb
 ```
 
