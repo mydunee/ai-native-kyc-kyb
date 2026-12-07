@@ -1,6 +1,6 @@
 # AI-Native KYC/KYB
 
-Created by [Eric Mao](https://www.linkedin.com/in/ericrmao/), CAMS, a compliance leader with 15+ years across money transfer, banking and fintech payments.
+Open-source skills for Claude created by [Eric Mao](https://www.linkedin.com/in/ericrmao/).
 
 **Your AI-native KYC and KYB program, from first rules to final decisions.**
 
